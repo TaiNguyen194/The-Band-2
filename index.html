@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Band - Tailwind CSS Fully Responsive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="font-sans antialiased text-zinc-950 bg-white">
+
+    <div id="main" class="flex flex-col min-h-screen">
+
+        <header class="fixed top-0 left-0 right-0 h-[46px] bg-black/90 backdrop-blur-md border-b border-white/10 z-50 transition-all duration-300">
+            <div class="flex items-center justify-between h-full max-w-full mx-auto relative px-0">
+
+                <ul id="nav" class="hidden md:flex items-center h-full text-white uppercase text-[15px] font-medium tracking-wide">
+                    <li class="h-full">
+                        <a href="#" class="relative flex items-center h-full px-6 hover:text-gray-300 transition-colors duration-300 group/nav">
+                            Home
+                            <span class="absolute bottom-0 left-0 w-full h-[3px] bg-white transform scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-300"></span>
+                        </a>
+                    </li>
+                    <li class="h-full">
+                        <a href="#band" class="relative flex items-center h-full px-6 hover:text-gray-300 transition-colors duration-300 group/nav">
+                            Band
+                            <span class="absolute bottom-0 left-0 w-full h-[3px] bg-white transform scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-300"></span>
+                        </a>
+                    </li>
+                    <li class="h-full">
+                        <a href="#tour" class="relative flex items-center h-full px-6 hover:text-gray-300 transition-colors duration-300 group/nav">
+                            Tour
+                            <span class="absolute bottom-0 left-0 w-full h-[3px] bg-white transform scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-300"></span>
+                        </a>
+                    </li>
+                    <li class="h-full">
+                        <a href="#contact" class="relative flex items-center h-full px-6 hover:text-gray-300 transition-colors duration-300 group/nav">
+                            Contact
+                            <span class="absolute bottom-0 left-0 w-full h-[3px] bg-white transform scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-300"></span>
+                        </a>
+                    </li>
+                    <li class="relative h-full group">
+                        <a class="relative flex items-center h-full px-6 hover:text-gray-300 cursor-pointer transition-colors duration-300 group/more">
+                            More <span class="text-[10px] ml-1.5 transition-transform duration-300 group-hover:rotate-180">▼</span>
+                            <span class="absolute bottom-0 left-0 w-full h-[3px] bg-white transform scale-x-0 group-hover/more:scale-x-100 transition-transform duration-300"></span>
+                        </a>
+                        <ul class="absolute left-0 top-[46px] min-w-[160px] bg-black/95 backdrop-blur-md text-white border border-white/10 rounded-b-md shadow-2xl normal-case text-[15px] transition-all duration-300 origin-top scale-95 opacity-0 pointer-events-none group-hover:scale-100 group-hover:opacity-100 group-hover:pointer-events-auto overflow-hidden">
+                            <li><a href="#" class="block px-6 py-3 hover:bg-white/10 hover:text-white transition-colors">Merchandise</a></li>
+                            <li><a href="#" class="block px-6 py-3 hover:bg-white/10 hover:text-white transition-colors">Extras</a></li>
+                            <li><a href="#" class="block px-6 py-3 hover:bg-white/10 hover:text-white transition-colors">Media</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="md:hidden flex items-center h-full">
+                    <button id="mobile-menu-btn" class="text-white px-6 h-full flex flex-col justify-center items-center gap-1.5 focus:outline-none hover:bg-white/10 transition-colors" aria-label="Toggle mobile menu">
+                        <span class="w-6 h-0.5 bg-white transition-all duration-300 ease-in-out transform origin-center" id="bar1"></span>
+                        <span class="w-6 h-0.5 bg-white transition-all duration-300 ease-in-out" id="bar2"></span>
+                        <span class="w-6 h-0.5 bg-white transition-all duration-300 ease-in-out transform origin-center" id="bar3"></span>
+                    </button>
+                </div>
+
+                <div class="hidden sm:flex items-center justify-center h-full px-6 text-white text-[16px] hover:bg-[#f44336] hover:text-white cursor-pointer transition-colors duration-300">
+                    🔍
+                </div>
+            </div>
+
+            <ul id="mobile-nav" class="md:hidden bg-black text-white uppercase text-[15px] divide-y divide-zinc-800 border-t border-zinc-800 shadow-xl transition-all duration-500 ease-in-out max-h-0 opacity-0 overflow-hidden">
+                <li><a href="#" class="mobile-link block py-3.5 px-6 hover:bg-white/10 transition-colors">Home</a></li>
+                <li><a href="#band" class="mobile-link block py-3.5 px-6 hover:bg-white/10 transition-colors">Band</a></li>
+                <li><a href="#tour" class="mobile-link block py-3.5 px-6 hover:bg-white/10 transition-colors">Tour</a></li>
+                <li><a href="#contact" class="mobile-link block py-3.5 px-6 hover:bg-white/10 transition-colors">Contact</a></li>
+                <li><a href="#" class="mobile-link block py-3.5 px-6 hover:bg-white/10 transition-colors">Merchandise</a></li>
+            </ul>
+        </header>
+
+        <div id="slider" class="mt-[46px] relative h-[50vw] min-h-[300px] md:min-h-[400px] lg:min-h-[500px] overflow-hidden bg-black">
+            <!-- Slide 1 (Active) -->
+            <div class="slide absolute inset-0 opacity-100 transition-all duration-[1500ms] ease-out transform scale-100 bg-cover bg-center" style="background-image: url('https://www.w3schools.com/w3images/chicago.jpg');">
+                <div class="absolute inset-0 bg-black/30"></div>
+                <div class="absolute bottom-6 md:bottom-12 left-0 w-full text-center text-white px-4 z-10 transition-all duration-1000 ease-out transform translate-y-0 opacity-100">
+                    <h2 class="text-xl md:text-3xl font-light tracking-[2px] uppercase mb-2 md:mb-3 drop-shadow-md">Chicago</h2>
+                    <p class="text-xs md:text-[15px] opacity-90 drop-shadow-sm font-light">Thank you, Chicago - A night we won't forget.</p>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="slide absolute inset-0 opacity-0 transition-all duration-[1500ms] ease-out transform scale-105 bg-cover bg-center" style="background-image: url('https://www.w3schools.com/w3images/la.jpg');">
+                <div class="absolute inset-0 bg-black/30"></div>
+                <div class="absolute bottom-6 md:bottom-12 left-0 w-full text-center text-white px-4 z-10 transition-all duration-1000 ease-out transform translate-y-8 opacity-0">
+                    <h2 class="text-xl md:text-3xl font-light tracking-[2px] uppercase mb-2 md:mb-3 drop-shadow-md">Los Angeles</h2>
+                    <p class="text-xs md:text-[15px] opacity-90 drop-shadow-sm font-light">We had the best time playing at LA!</p>
+                </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="slide absolute inset-0 opacity-0 transition-all duration-[1500ms] ease-out transform scale-105 bg-cover bg-center" style="background-image: url('https://www.w3schools.com/w3images/ny.jpg');">
+                <div class="absolute inset-0 bg-black/30"></div>
+                <div class="absolute bottom-6 md:bottom-12 left-0 w-full text-center text-white px-4 z-10 transition-all duration-1000 ease-out transform translate-y-8 opacity-0">
+                    <h2 class="text-xl md:text-3xl font-light tracking-[2px] uppercase mb-2 md:mb-3 drop-shadow-md">New York</h2>
+                    <p class="text-xs md:text-[15px] opacity-90 drop-shadow-sm font-light">The atmosphere in New York was absolutely sublime.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="content">
+
+            <section id="band" class="max-w-[800px] mx-auto px-4 py-20 text-center">
+                <h2 class="text-2xl md:text-3xl font-light tracking-[4px] uppercase mb-4">THE BAND</h2>
+                <p class="text-sm italic text-zinc-400 mb-8">We love music</p>
+                <p class="text-justify leading-relaxed mb-16 text-[15px] px-2 text-zinc-700">
+                    We have created a fictional band website. Lorem ipsum dolor sit amet, consectetur
+                    adipiscing elit. Praesent tincidunt sed tellus ut rutrum.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-6">
+                    <div class="flex flex-col items-center group/member">
+                        <p class="mb-4 text-[15px] font-medium tracking-wide group-hover/member:text-zinc-600 transition-colors duration-300">Name</p>
+                        <div class="w-[60%] sm:w-[150px] aspect-square overflow-hidden rounded-lg shadow-md transition-all duration-300 group-hover/member:shadow-xl group-hover/member:-translate-y-1">
+                            <img src="https://www.w3schools.com/w3images/bandmember.jpg" alt="Member"
+                                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/member:scale-110">
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center group/member">
+                        <p class="mb-4 text-[15px] font-medium tracking-wide group-hover/member:text-zinc-600 transition-colors duration-300">Name</p>
+                        <div class="w-[60%] sm:w-[150px] aspect-square overflow-hidden rounded-lg shadow-md transition-all duration-300 group-hover/member:shadow-xl group-hover/member:-translate-y-1">
+                            <img src="https://www.w3schools.com/w3images/bandmember.jpg" alt="Member"
+                                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/member:scale-110">
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center group/member">
+                        <p class="mb-4 text-[15px] font-medium tracking-wide group-hover/member:text-zinc-600 transition-colors duration-300">Name</p>
+                        <div class="w-[60%] sm:w-[150px] aspect-square overflow-hidden rounded-lg shadow-md transition-all duration-300 group-hover/member:shadow-xl group-hover/member:-translate-y-1">
+                            <img src="https://www.w3schools.com/w3images/bandmember.jpg" alt="Member"
+                                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/member:scale-110">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tour" class="bg-zinc-950 text-white py-20">
+                <div class="max-w-[800px] mx-auto px-4">
+                    <h2 class="text-2xl md:text-3xl font-light tracking-[4px] text-center uppercase mb-4">TOUR DATES</h2>
+                    <p class="text-sm italic text-zinc-400 text-center mb-10">Remember to book your tickets!</p>
+
+                    <ul class="bg-white text-zinc-950 text-[15px] divide-y divide-zinc-200 mb-10 rounded-lg overflow-hidden border border-white/10 shadow-lg">
+                        <li class="p-4 text-zinc-500 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span class="font-medium text-zinc-700">September</span>
+                                <span class="ml-4 bg-red-100 text-red-700 text-xs px-2.5 py-0.5 rounded-full font-semibold">Sold Out</span>
+                            </div>
+                        </li>
+                        <li class="p-4 text-zinc-500 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span class="font-medium text-zinc-700">October</span>
+                                <span class="ml-4 bg-red-100 text-red-700 text-xs px-2.5 py-0.5 rounded-full font-semibold">Sold Out</span>
+                            </div>
+                        </li>
+                        <li class="p-4 flex justify-between items-center text-zinc-800">
+                            <span class="font-medium text-zinc-700">November</span>
+                            <span class="bg-zinc-900 text-white text-xs font-semibold px-2.5 py-1 rounded-full">3</span>
+                        </li>
+                    </ul>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-zinc-950">
+                        <div class="bg-white rounded-lg shadow-sm overflow-hidden flex flex-col h-full transition-all duration-300 hover:-translate-y-2 hover:shadow-xl group/card border border-zinc-100">
+                            <div class="overflow-hidden h-48 bg-zinc-100">
+                                <img src="https://www.w3schools.com/w3images/newyork.jpg" alt="New York"
+                                    class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-105">
+                            </div>
+                            <div class="p-5 flex flex-col flex-grow">
+                                <h3 class="font-semibold text-[17px]">New York</h3>
+                                <p class="text-zinc-500 text-xs my-2 flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    Fri 27 Nov 2025
+                                </p>
+                                <p class="text-sm text-zinc-600 flex-grow leading-relaxed">Praesent tincidunt sed tellus.</p>
+                                <button class="buy-ticket-btn mt-5 w-full bg-zinc-950 text-white text-sm font-semibold py-2.5 px-4 rounded-lg hover:bg-zinc-800 focus:ring-2 focus:ring-zinc-950/20 active:scale-[0.98] transition-all duration-200">
+                                    Buy Tickets
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-sm overflow-hidden flex flex-col h-full transition-all duration-300 hover:-translate-y-2 hover:shadow-xl group/card border border-zinc-100">
+                            <div class="overflow-hidden h-48 bg-zinc-100">
+                                <img src="https://www.w3schools.com/w3images/paris.jpg" alt="Paris"
+                                    class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-105">
+                            </div>
+                            <div class="p-5 flex flex-col flex-grow">
+                                <h3 class="font-semibold text-[17px]">Paris</h3>
+                                <p class="text-zinc-500 text-xs my-2 flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    Sat 28 Nov 2025
+                                </p>
+                                <p class="text-sm text-zinc-600 flex-grow leading-relaxed">Praesent tincidunt sed tellus.</p>
+                                <button class="buy-ticket-btn mt-5 w-full bg-zinc-950 text-white text-sm font-semibold py-2.5 px-4 rounded-lg hover:bg-zinc-800 focus:ring-2 focus:ring-zinc-950/20 active:scale-[0.98] transition-all duration-200">
+                                    Buy Tickets
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-sm overflow-hidden flex flex-col h-full transition-all duration-300 hover:-translate-y-2 hover:shadow-xl group/card border border-zinc-100">
+                            <div class="overflow-hidden h-48 bg-zinc-100">
+                                <img src="https://www.w3schools.com/w3images/sanfran.jpg" alt="San Francisco"
+                                    class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-105">
+                            </div>
+                            <div class="p-5 flex flex-col flex-grow">
+                                <h3 class="font-semibold text-[17px]">San Francisco</h3>
+                                <p class="text-zinc-500 text-xs my-2 flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    Sun 29 Nov 2025
+                                </p>
+                                <p class="text-sm text-zinc-600 flex-grow leading-relaxed">Praesent tincidunt sed tellus.</p>
+                                <button class="buy-ticket-btn mt-5 w-full bg-zinc-950 text-white text-sm font-semibold py-2.5 px-4 rounded-lg hover:bg-zinc-800 focus:ring-2 focus:ring-zinc-950/20 active:scale-[0.98] transition-all duration-200">
+                                    Buy Tickets
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="max-w-[800px] mx-auto px-4 py-20">
+                <h2 class="text-2xl md:text-3xl font-light tracking-[4px] text-center uppercase mb-4">CONTACT</h2>
+                <p class="text-sm italic text-zinc-400 text-center mb-12">Fan? Drop a note!</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-[15px] md:text-[16px]">
+                    <div class="space-y-4 text-left flex flex-col justify-center">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span class="text-zinc-700">Chicago, US</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <span class="text-zinc-700">Phone: +00 151515</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <span class="text-zinc-700">Email: mail@mail.com</span>
+                        </div>
+                    </div>
+                    <div>
+                        <form class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <input type="text" placeholder="Name" required
+                                    class="border border-zinc-200 p-3 rounded-lg text-sm w-full focus:outline-none focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/10 transition-all">
+                                <input type="email" placeholder="Email" required
+                                    class="border border-zinc-200 p-3 rounded-lg text-sm w-full focus:outline-none focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/10 transition-all">
+                            </div>
+                            <input type="text" placeholder="Message" required
+                                class="border border-zinc-200 p-3 rounded-lg text-sm w-full focus:outline-none focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/10 transition-all">
+                            <div class="flex justify-end">
+                                <button type="submit"
+                                    class="bg-zinc-950 text-white text-sm uppercase font-semibold tracking-wider py-3 px-6 rounded-lg hover:bg-zinc-800 transition-colors duration-200 w-full md:w-auto shadow-md hover:shadow-lg active:scale-[0.98]">
+                                    Send
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <div id="map" class="w-full overflow-hidden">
+                <img src="https://www.w3schools.com/w3images/map.jpg" alt="Map"
+                    class="w-full grayscale hover:grayscale-0 transition-all duration-[800ms] ease-out transform hover:scale-[1.02]">
+            </div>
+
+        </div>
+
+        <footer id="footer" class="text-center py-16 bg-zinc-950 text-zinc-400 text-sm px-4 border-t border-zinc-850 mt-auto">
+            <div class="flex justify-center space-x-6 mb-6">
+                <!-- Facebook -->
+                <a href="#" class="hover:text-white transition-colors duration-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                </a>
+                <!-- Instagram -->
+                <a href="#" class="hover:text-white transition-colors duration-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                <!-- Twitter -->
+                <a href="#" class="hover:text-white transition-colors duration-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                </a>
+                <!-- YouTube -->
+                <a href="#" class="hover:text-white transition-colors duration-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.163c-.272-1.016-1.074-1.819-2.09-2.09C19.57 3.5 12 3.5 12 3.5s-7.57 0-9.408.573c-1.016.271-1.819 1.074-2.09 2.09C0 8.002 0 12 0 12s0 3.998.572 5.837c.272 1.016 1.074 1.819 2.09 2.09 1.838.573 9.408.573 9.408.573s7.57 0 9.408-.573c1.016-.272 1.819-1.074 2.09-2.09C24 15.998 24 12 24 12s0-3.998-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+            </div>
+            <p class="text-zinc-500 text-xs">Powered by F8 - Fully Responsive with Tailwind CSS</p>
+        </footer>
+
+    </div>
+
+    <!-- Buy Tickets Modal -->
+    <div id="ticket-modal" class="fixed inset-0 bg-zinc-950/60 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+        <div id="modal-content" class="w-[90%] max-w-[500px] bg-white rounded-xl shadow-2xl overflow-hidden transition-all duration-300 scale-95 opacity-0">
+            <!-- Modal Header -->
+            <div class="bg-zinc-950 text-white py-8 px-6 relative text-center">
+                <button class="close-modal-btn absolute top-4 right-4 text-zinc-400 hover:text-white hover:rotate-90 transition-all duration-300 text-2xl font-light focus:outline-none" aria-label="Close modal">
+                    &times;
+                </button>
+                <h2 class="text-2xl font-light tracking-[4px] uppercase flex items-center justify-center gap-3">
+                    <svg class="w-6 h-6 inline-block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    Tickets
+                </h2>
+            </div>
+
+            <!-- Modal Body -->
+            <form class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm text-zinc-700 font-medium mb-1.5 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        Tickets, $15 per person
+                    </label>
+                    <input type="number" min="1" placeholder="How many?" required
+                        class="w-full border border-zinc-200 p-3 rounded-lg text-sm focus:outline-none focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/10 transition-all">
+                </div>
+                <div>
+                    <label class="block text-sm text-zinc-700 font-medium mb-1.5 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        Send To
+                    </label>
+                    <input type="email" placeholder="Enter email" required
+                        class="w-full border border-zinc-200 p-3 rounded-lg text-sm focus:outline-none focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/10 transition-all">
+                </div>
+                <button type="submit"
+                    class="w-full bg-zinc-950 text-white py-3 rounded-lg hover:bg-zinc-800 transition-colors uppercase font-medium text-sm tracking-wider flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.98] duration-150 mt-2">
+                    Pay
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </button>
+            </form>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 bg-zinc-50 border-t border-zinc-100 flex justify-between items-center text-xs">
+                <button class="close-modal-btn text-red-600 hover:text-red-700 font-medium flex items-center gap-1 focus:outline-none">
+                    Close
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                <span class="text-zinc-500">Need <a href="#" class="text-blue-600 hover:underline">help?</a></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+
+        function toggleMobileMenu() {
+            const isOpen = mobileNav.classList.contains('max-h-96');
+            if (isOpen) {
+                // Close
+                mobileNav.classList.remove('max-h-96', 'opacity-100');
+                mobileNav.classList.add('max-h-0', 'opacity-0');
+                
+                // Animate hamburger lines
+                bar1.classList.remove('rotate-45', 'translate-y-2');
+                bar2.classList.remove('opacity-0');
+                bar3.classList.remove('-rotate-45', '-translate-y-2');
+            } else {
+                // Open
+                mobileNav.classList.remove('max-h-0', 'opacity-0');
+                mobileNav.classList.add('max-h-96', 'opacity-100');
+                
+                // Animate hamburger lines
+                bar1.classList.add('rotate-45', 'translate-y-2');
+                bar2.classList.add('opacity-0');
+                bar3.classList.add('-rotate-45', '-translate-y-2');
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Close mobile menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('max-h-96', 'opacity-100');
+                mobileNav.classList.add('max-h-0', 'opacity-0');
+                bar1.classList.remove('rotate-45', 'translate-y-2');
+                bar2.classList.remove('opacity-0');
+                bar3.classList.remove('-rotate-45', '-translate-y-2');
+            });
+        });
+
+        // Hero Slideshow Carousel
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        
+        function nextSlide() {
+            // Remove active classes from current slide
+            const activeSlide = slides[currentSlide];
+            activeSlide.classList.remove('opacity-100', 'scale-105');
+            activeSlide.classList.add('opacity-0', 'scale-100');
+            const activeCaption = activeSlide.querySelector('.z-10');
+            activeCaption.classList.remove('translate-y-0', 'opacity-100');
+            activeCaption.classList.add('translate-y-8', 'opacity-0');
+
+            // Move to next slide
+            currentSlide = (currentSlide + 1) % slides.length;
+
+            // Add active classes to new slide
+            const nextSlide = slides[currentSlide];
+            nextSlide.classList.remove('opacity-0', 'scale-100');
+            nextSlide.classList.add('opacity-100', 'scale-105');
+            const nextCaption = nextSlide.querySelector('.z-10');
+            nextCaption.classList.remove('translate-y-8', 'opacity-0');
+            nextCaption.classList.add('translate-y-0', 'opacity-100');
+        }
+
+        // Run slide show every 4 seconds
+        setInterval(nextSlide, 4000);
+
+        // Buy Tickets Modal Toggle
+        const modal = document.getElementById('ticket-modal');
+        const modalContent = document.getElementById('modal-content');
+        const openModalBtns = document.querySelectorAll('.buy-ticket-btn');
+        const closeModalBtns = document.querySelectorAll('.close-modal-btn');
+
+        function openModal() {
+            modal.classList.remove('pointer-events-none', 'opacity-0');
+            modal.classList.add('pointer-events-auto', 'opacity-100');
+            modalContent.classList.remove('scale-95', 'opacity-0');
+            modalContent.classList.add('scale-100', 'opacity-100');
+        }
+
+        function closeModal() {
+            modal.classList.remove('pointer-events-auto', 'opacity-100');
+            modal.classList.add('pointer-events-none', 'opacity-0');
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+        }
+
+        openModalBtns.forEach(btn => btn.addEventListener('click', openModal));
+        closeModalBtns.forEach(btn => btn.addEventListener('click', closeModal));
+
+        // Close modal when clicking outside the content
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
